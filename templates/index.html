@@ -1,0 +1,132 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Air Quality Forecasting</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef4f8;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px #cccccc;
+        }
+
+        h1 {
+            color: #174a70;
+            text-align: center;
+        }
+
+        textarea {
+            width: 100%;
+            height: 200px;
+            box-sizing: border-box;
+            padding: 10px;
+        }
+
+        button {
+            background: #174a70;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        #result {
+            margin-top: 20px;
+            padding: 20px;
+            background: #e8f5e9;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Air Quality Forecasting System</h1>
+
+    <p>LSTM-Based PM2.5 Prediction</p>
+
+    <p>Enter 24 hours of historical air quality data
+       containing 15 features per hour in JSON format.</p>
+
+    <textarea id="input_data"
+        placeholder="Enter historical air quality data">
+    </textarea>
+
+    <button type="button" onclick="runPrediction()">Predict PM2.5</button>
+
+    <div id="result">
+        Prediction will appear here.
+    </div>
+
+    <p><strong>Purpose:</strong>
+       Educational air quality forecasting.</p>
+
+    <p><strong>Disclaimer:</strong>
+       Predictions may differ from actual air quality
+       and should not be used for medical or safety decisions.</p>
+
+</div>
+
+<script>
+
+async function runPrediction() {
+
+    const result = document.getElementById("result");
+
+    try {
+
+        const input = JSON.parse(
+            document.getElementById("input_data").value
+        );
+
+        const response = await fetch("/predict", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                input_data: input
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || data.error) {
+            throw new Error(data.error || "Prediction failed.");
+        }
+
+        result.textContent =
+            "Predicted PM2.5: " +
+            data.predicted_pm25 + " µg/m³" +
+            " | Estimated uncertainty range: " +
+            data.lower_bound + " - " +
+            data.upper_bound + " µg/m³" +
+            " | Approximate range, not guaranteed.";
+
+    } catch (error) {
+
+        result.textContent = "Error: " + error.message;
+
+    }
+}
+
+</script>
+
+</body>
+</html>
+
