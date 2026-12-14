@@ -1,0 +1,24 @@
+{
+    "model_name": "LSTM Air Quality Forecasting",
+    "sequence_length": 24,
+    "number_of_features": 15,
+    "feature_names": [
+        "PM2.5",
+        "PM10",
+        "SO2",
+        "NO2",
+        "CO",
+        "O3",
+        "TEMP",
+        "PRES",
+        "DEWP",
+        "RAIN",
+        "WSPM",
+        "year",
+        "month",
+        "day",
+        "hour"
+    ],
+    "target": "PM2.5",
+    "prediction_type": "regression"
+}
